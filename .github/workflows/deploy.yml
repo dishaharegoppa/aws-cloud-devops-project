@@ -1,0 +1,22 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+        steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: sudo docker build -t aws-cloud-devops-app:v1 .
+
+      - name: Stop old container
+        run: sudo docker rm -f cloud-devops-app || true
+
+      - name: Start updated container
+        run: sudo docker run -d --name cloud-devops-app -p 80:80 --restart unless-stopped aws-cloud-devops-app:v1
