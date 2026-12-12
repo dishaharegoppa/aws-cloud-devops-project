@@ -1,3 +1,4 @@
+
 name: Deploy to AWS EC2
 
 on:
@@ -8,7 +9,7 @@ on:
 jobs:
   deploy:
     runs-on: self-hosted
-        steps:
+    steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
